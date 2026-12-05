@@ -224,7 +224,7 @@ function viewGetApp(s){
   if(isApp())return null;
   var ios=isIOS();
   var iph=h('div',{class:'card app-steps'},h('div',{class:'eyebrow'},'iPhone or iPad'),
-    h('ol',{},h('li',{},'Open this page in ',h('b',{},'Safari'),'.'),h('li',{},'Tap the ',h('b',{},'Share'),' button (the square with the arrow).'),h('li',{},'Tap ',h('b',{},'Add to Home Screen'),', then ',h('b',{},'Add'),'.')));
+    h('ol',{},h('li',{},'Open this page in ',h('b',{},'Safari'),' or ',h('b',{},'Chrome'),'.'),h('li',{},'Tap the ',h('b',{},'Share'),' button (the square with the arrow). In Chrome it\u2019s at the top right.'),h('li',{},'Scroll down and tap ',h('b',{},'Add to Home Screen'),', then ',h('b',{},'Add'),'.')),h('p',{class:'hint'},'Don\u2019t see it in Chrome? Update your iPhone and Chrome, or use Safari.'));
   var and=h('div',{class:'card app-steps'},h('div',{class:'eyebrow'},'Android'),
     installEvt?h('div',{class:'btns'},h('button',{class:'btn yellow',type:'button',onclick:getApp},'Install the app')):null,
     h('ol',{},h('li',{},'Open this page in ',h('b',{},'Chrome'),'.'),h('li',{},'Tap the ',h('b',{},'\u22ee menu'),' in the top corner.'),h('li',{},'Tap ',h('b',{},'Install app'),' or ',h('b',{},'Add to Home screen'),'.')));
