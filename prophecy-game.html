@@ -2,302 +2,207 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Could He Fake It? · Prophecy by the Numbers</title>
-<meta name="description" content="A three-round game for Bassett Youth, built for this coming Sunday service (November 29, 2026): Prophecy by the Numbers, Week 1, One Man, Eight Prophecies.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500..800;1,500&family=DM+Sans:wght@400;600;700&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Could You Fake It? · Prophecy by the Numbers</title>
+<meta name="theme-color" content="#0b0912">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
-  :root {
-    --navy: #15213A; --navy2: #1F2E4D; --parch: #F6F1E7; --tan: #EDE4D3;
-    --gold: #D9A441; --golddk: #8A5A12; --body: #3A3F4C; --soft: #C9D2E3;
-    --good: #2F6B4F; --bad: #A33B2B;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: 'DM Sans', Arial, sans-serif; background: var(--parch); color: var(--navy); min-height: 100vh; }
-  header { background: var(--navy); color: var(--parch); padding: 20px 20px 18px; border-bottom: 4px solid var(--gold); }
-  .wrap { max-width: 720px; margin: 0 auto; }
-  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin: 0 0 6px; }
-  h1, h2, h3 { font-family: 'EB Garamond', Georgia, serif; margin: 0; line-height: 1.1; }
-  header h1 { font-size: 34px; }
-  .bar { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 14px; color: var(--soft); }
-  .score { background: var(--gold); color: var(--navy); font-weight: 700; padding: 4px 12px; border-radius: 99px; }
-  main { padding: 24px 20px 48px; }
-  .card { background: #FFFDF8; border-radius: 14px; padding: 24px; box-shadow: 0 2px 0 rgba(21,33,58,.08), 0 8px 24px rgba(21,33,58,.06); }
-  .notice { background: var(--tan); border-left: 5px solid var(--gold); border-radius: 8px; padding: 14px 16px; margin: 18px 0; font-size: 15px; line-height: 1.5; color: var(--body); }
-  p { line-height: 1.55; color: var(--body); font-size: 16px; }
-  .rounds { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 10px; }
-  .rounds li { background: var(--parch); border-radius: 10px; padding: 12px 14px; font-size: 15px; color: var(--body); }
-  .rounds b { color: var(--navy); }
-  button { font: inherit; cursor: pointer; border: none; border-radius: 10px; }
-  .primary { background: var(--navy); color: var(--parch); font-weight: 700; padding: 14px 22px; font-size: 16px; width: 100%; margin-top: 8px; }
-  .primary:hover { background: var(--navy2); }
-  .primary:disabled { opacity: .4; cursor: default; }
-  .progress { font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--golddk); margin-bottom: 8px; }
-  .q { font-family: 'EB Garamond', Georgia, serif; font-size: 26px; font-weight: 600; margin: 4px 0 6px; }
-  .ref { font-size: 14px; font-weight: 600; color: var(--golddk); margin: 0 0 16px; }
-  .opts { display: grid; gap: 10px; }
-  .opt { background: var(--parch); color: var(--navy); text-align: left; padding: 14px 16px; font-size: 16px; border: 2px solid transparent; }
-  .opt:hover:not(:disabled) { border-color: var(--gold); }
-  .opt.right { background: #E3F0E8; border-color: var(--good); }
-  .opt.wrong { background: #F6E1DD; border-color: var(--bad); }
-  .opt:disabled { cursor: default; }
-  .three { grid-template-columns: 1fr 1fr 1fr; }
-  .three .opt { text-align: center; font-weight: 600; font-size: 15px; }
-  .feedback { margin-top: 14px; padding: 14px 16px; border-radius: 10px; font-size: 15px; line-height: 1.5; display: none; }
-  .feedback.show { display: block; }
-  .feedback.good { background: #E3F0E8; color: #1F4A36; }
-  .feedback.bad { background: #F6E1DD; color: #6E271C; }
-  .odds { background: var(--navy); color: var(--parch); border-radius: 14px; padding: 24px; text-align: center; }
-  .odds .label { color: var(--soft); font-size: 14px; }
-  .big { font-family: 'EB Garamond', Georgia, serif; font-weight: 700; color: var(--gold); font-size: 30px; word-break: break-all; margin: 10px 0; min-height: 40px; }
-  .pow { font-family: 'EB Garamond', Georgia, serif; color: var(--parch); font-size: 22px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 16px 0 4px; }
-  .chip { background: var(--navy2); color: var(--soft); padding: 6px 10px; border-radius: 99px; font-size: 13px; }
-  .chip.on { background: var(--gold); color: var(--navy); font-weight: 700; }
-  .gold-btn { background: var(--gold); color: var(--navy); font-weight: 700; padding: 14px 22px; font-size: 16px; width: 100%; margin-top: 14px; }
-  .end { text-align: center; }
-  .end .q { font-size: 30px; }
-  .anchor { font-family: 'EB Garamond', Georgia, serif; font-size: 28px; font-weight: 700; background: var(--gold); color: var(--navy); border-radius: 12px; padding: 18px; margin: 18px 0; }
-  .verse { font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-size: 20px; color: var(--navy); }
-  footer { text-align: center; font-size: 13px; color: #6B6F7A; padding: 0 20px 32px; line-height: 1.6; }
-  footer a { color: var(--golddk); }
-  @media (max-width: 520px) { .three { grid-template-columns: 1fr; } header h1 { font-size: 28px; } .q { font-size: 23px; } }
+:root{color-scheme:dark;--bg:#0b0912;--surface:#17131f;--ink:#f4f1fa;--muted:#b3abc6;--line:#2d2640;--purple:#c04dff;--mint:#2ef0c2;--lime:#a8f23c;--pink:#ff3fa6;--orange:#ff8a2b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;margin:0}
+h3{font:800 22px/1.2 Rubik,system-ui,sans-serif;margin:0;text-wrap:balance}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+button{font:700 16px/1 Rubik,system-ui,sans-serif;min-height:48px;border-radius:10px;padding:12px 18px;cursor:pointer;border:2px solid var(--ink);background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+button.ghost{background:transparent;color:var(--ink)}
+button.go{background:var(--mint);border-color:var(--mint);color:#0b0912}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:radial-gradient(110% 140% at 0% 0%,#3a1466 0%,transparent 55%),radial-gradient(90% 120% at 100% 100%,#0e3b3a 0%,transparent 60%),var(--bg);padding:22px 0 18px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(34px,7vw,56px);background:linear-gradient(90deg,var(--purple),var(--pink) 55%,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.top p{margin:4px 0 0;color:var(--muted);max-width:52ch}
+.back{display:inline-block;font:700 14px/1 Rubik,sans-serif;color:var(--mint);text-decoration:none;margin-bottom:10px}
+.back:hover{text-decoration:underline}
+.score{font:800 15px/1.2 Rubik,sans-serif;color:var(--lime);text-align:right}
+.score b{display:block;font:400 34px/1 Anton,Impact,sans-serif;color:var(--ink)}
+.stripe{height:8px;background:linear-gradient(90deg,var(--purple),var(--pink),var(--orange),var(--lime),var(--mint))}
+.stage{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;padding-block:20px}
+.crowd{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;align-content:start}
+.crowd svg{width:100%;height:auto;display:block}
+.crowd .fig{transition:opacity .7s,transform .7s;transform-box:fill-box;transform-origin:center bottom}
+.crowd .fig.gone{opacity:0;transform:translateY(14px) scale(.6)}
+.lbl{font:700 14px/1.3 Rubik,sans-serif;color:var(--muted)}
+.left{font:400 clamp(30px,6vw,46px)/1 Anton,Impact,sans-serif;color:var(--mint);font-variant-numeric:tabular-nums}
+.small{font-size:14px;color:var(--muted);margin:0}
+.odds{background:linear-gradient(160deg,#2a1240,#17131f 70%);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:6px;align-content:start}
+.odds .big{font:400 clamp(30px,5.4vw,44px)/1.05 Anton,Impact,sans-serif;color:var(--pink)}
+.odds .digits{font:600 15px/1.35 "Source Sans 3",sans-serif;color:var(--ink);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.ticks{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.ticks i{width:22px;height:8px;border-radius:4px;background:var(--line)}
+.ticks i.on{background:var(--lime)}
+@media(max-width:700px){.stage{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c,var(--purple));border-radius:14px;padding:20px;display:grid;gap:12px;margin-bottom:28px}
+.card .num{font:700 14px/1 Rubik,sans-serif;color:var(--c,var(--purple))}
+.card h2{font-size:clamp(28px,5vw,40px);color:var(--ink)}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ref{background:#0f0c16;border-radius:10px;padding:10px 12px}
+.ref span{display:block;font:700 13px/1.2 Rubik,sans-serif;color:var(--muted)}
+.ref b{font:800 18px/1.3 Rubik,sans-serif}
+.ref a{color:var(--ink);text-decoration-color:var(--line)}
+.q{font:800 19px/1.3 Rubik,sans-serif;margin:4px 0 0}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.choices button{background:transparent;color:var(--ink);border-color:var(--line);line-height:1.25;text-align:center}
+.choices button:hover{border-color:var(--mint)}
+.choices button.right{background:var(--lime);border-color:var(--lime);color:#0b0912}
+.choices button.wrong{border-color:var(--pink);color:var(--pink)}
+@media(max-width:520px){.choices{grid-template-columns:1fr}}
+.reveal{display:grid;gap:8px;border-left:4px solid var(--c,var(--mint));padding:4px 0 4px 14px}
+.verdict{font:800 20px/1.2 Rubik,sans-serif}
+.verdict.ok{color:var(--lime)}.verdict.no{color:var(--pink)}
+.reveal p{margin:0}
+.stoner{font:700 16px/1.4 Rubik,sans-serif;color:var(--orange)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.pick div{background:#0f0c16;border-radius:10px;padding:12px}
+.pick b{display:block;font:400 26px/1.05 Anton,Impact,sans-serif;color:var(--mint)}
+.coins{width:100%;height:auto;display:block;border-radius:12px;cursor:crosshair;touch-action:manipulation;background:#1a1408}
+.punch{font:400 clamp(28px,5vw,42px)/1.08 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--lime);text-wrap:balance}
+.fact{background:#0f0c16;border-radius:10px;padding:12px 14px;margin:0}
+.src{font-size:13px;color:var(--muted);margin:0}
+.src a{color:var(--mint)}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <p class="eyebrow">Bassett Youth · Prophecy by the Numbers</p>
-    <h1>Could He Fake It?</h1>
-    <div class="bar"><span id="roundName">Week 1 · One Man, Eight Prophecies</span><span class="score" id="score">Score 0</span></div>
+<header class="top"><div class="wrap">
+  <div><a class="back" href="/">← FBCB Youth</a><h1>Could you fake it?</h1><p>Every person since the prophets lines up to audition for "Messiah." Eight predictions. Let's see who's left.</p></div>
+  <div class="score" aria-live="polite">Score<b id="score">0</b></div>
+</div></header>
+<div class="stripe" aria-hidden="true"></div>
+
+<main class="wrap">
+<section class="stage" aria-label="The audition">
+  <div class="crowd">
+    <div class="lbl">Still in the running</div>
+    <div class="left" id="left" aria-live="polite">88,000,000,000</div>
+    <svg id="crowd" viewBox="0 0 600 250" role="img" aria-label="A crowd of people that shrinks with each prophecy"></svg>
+    <p class="small" id="crowdNote">Stoner's estimate of everyone who has lived since the prophecies were written. Each figure shrinks the crowd on a log scale.</p>
   </div>
-</header>
+  <div class="odds">
+    <div class="lbl">Chance one man fits by luck</div>
+    <div class="big" id="oddsBig">1 in 1</div>
+    <div class="digits" id="oddsDigits">Nothing has been predicted yet.</div>
+    <div class="ticks" id="ticks" aria-hidden="true"></div>
+  </div>
+</section>
 
-<main><div class="wrap" id="app"></div></main>
-
-<footer>
-  Scripture quotations: NKJV. Sources: Hugh Ross, “Fulfilled Prophecy: Evidence for the Reliability of the Bible,” Reasons to Believe (2003);
-  Peter W. Stoner, <i>Science Speaks</i>, ch. 3; Geisler &amp; Tunnicliffe, <i>Reasons for Belief</i> (2013), 148–50.<br>
-  <a href="index.html">Back to FBCB Student Ministries</a>
-</footer>
+<section id="card" class="card" aria-live="polite"></section>
+<p class="src" style="padding:0 0 28px">Odds are Peter Stoner's conservative estimates for these eight prophecies (Science Speaks, ch. 3). They are estimates, not measurements. Scripture references are NKJV. <a href="/">Back to FBCB Youth</a></p>
+</main>
 
 <script>
-const PROPHECIES = [
-  { name: "Born in Bethlehem", ot: "Micah 5:2", nt: "Matthew 2:1–6", event: "Jesus is born in Bethlehem of Judea",
-    control: "no", why: "Caesar’s census sent Joseph and Mary to Bethlehem before Jesus was born (Luke 2:1–7). No one picks their own birthplace." },
-  { name: "Preceded by a forerunner", ot: "Malachi 3:1", nt: "Matthew 3:1–3", event: "John the Baptist prepares the way",
-    control: "no", why: "John was born to Zechariah and Elizabeth months before Jesus. Jesus couldn’t arrange someone else’s calling." },
-  { name: "Enters Jerusalem on a donkey", ot: "Zechariah 9:9", nt: "Matthew 21:1–9", event: "Jesus rides into Jerusalem as crowds cheer",
-    control: "yes", why: "This one He could choose, and He did it on purpose. Be honest: the skeptic is right about this card." },
-  { name: "Betrayed by a friend", ot: "Psalm 41:9", nt: "John 13:18, 21–26", event: "Judas, one of the Twelve, turns on Him",
-    control: "no", why: "Judas made that choice, not Jesus." },
-  { name: "Sold for thirty pieces of silver", ot: "Zechariah 11:12", nt: "Matthew 26:14–15", event: "The chief priests pay Judas thirty pieces of silver",
-    control: "no", why: "His enemies, the chief priests, set the price." },
-  { name: "The silver buys the potter’s field", ot: "Zechariah 11:13", nt: "Matthew 27:3–10", event: "The priests use the returned silver to buy a potter’s field",
-    control: "no", why: "This happened after Judas threw the money back. The priests decided what to buy with it." },
-  { name: "Silent before His accusers", ot: "Isaiah 53:7", nt: "Matthew 27:12–14", event: "Jesus answers nothing before Pilate",
-    control: "partly", why: "He chose silence, but only because His enemies put Him on trial in the first place." },
-  { name: "Hands and feet pierced", ot: "Psalm 22:16", nt: "John 19:16–18", event: "Jesus is crucified by Roman soldiers",
-    control: "no", why: "Crucifixion was a Roman execution ordered by a Roman governor." },
-];
+{
+const P=[
+{t:'Born in Bethlehem',ot:'Micah 5:2',nt:'Matthew 2:1–6',sum:'Of all the towns on earth, the Messiah comes from one small village in Judah.',ans:'no',who:'Rome decided. Caesar’s census sent Mary and Joseph to Bethlehem just as she was due (Luke 2:1–4).',odds:2.8e5,how:'Stoner compared Bethlehem’s average population with the whole world’s.'},
+{t:'A forerunner prepares the way',ot:'Malachi 3:1; Isaiah 40:3',nt:'Matthew 3:1–3',sum:'A messenger shows up first to get people ready.',ans:'no',who:'Another man had to do it. John the Baptist’s birth and calling came from God and his parents, not from Jesus.',odds:1e3},
+{t:'Enters Jerusalem on a donkey',ot:'Zechariah 9:9',nt:'Matthew 21:1–9',sum:'The King rides into Jerusalem humbly, on a donkey.',ans:'yes',who:'This one He could arrange. Anyone who read Zechariah could ride a donkey into town. That’s why the skeptic’s question is fair.',odds:1e2},
+{t:'Betrayed by a friend',ot:'Psalm 41:9',nt:'John 13:18, 21–26',sum:'Someone who ate at His table turns against Him.',ans:'no',who:'Judas decided. You can’t make a friend betray you on cue.',odds:1e3},
+{t:'Sold for thirty pieces of silver',ot:'Zechariah 11:12',nt:'Matthew 26:14–15',sum:'The price is set at exactly thirty pieces of silver.',ans:'no',who:'The priests, His enemies, set the price.',odds:1e3},
+{t:'The silver buys the potter’s field',ot:'Zechariah 11:13',nt:'Matthew 27:3–10',sum:'The money is thrown down in the temple and ends up buying a potter’s field.',ans:'no',who:'Judas threw the money back, and the priests chose what to buy. All of it happened after Jesus was arrested.',odds:1e5},
+{t:'Silent before His accusers',ot:'Isaiah 53:7',nt:'Matthew 27:12–14',sum:'On trial and accused, He does not defend Himself.',ans:'partly',who:'Staying quiet was His choice, but only after His enemies had put Him on trial.',odds:1e3},
+{t:'Hands and feet pierced',ot:'Psalm 22:16; Zechariah 12:10',nt:'John 19:16–18; 20:25–27',sum:'He dies with His hands and feet pierced.',ans:'no',who:'A Roman governor and Roman soldiers chose how He died. Nobody picks his own execution.',odds:1e4}];
+const CH={yes:'He could control it',partly:'Partly',no:'No way'};
+const COL=['#c04dff','#a8f23c','#ff3fa6','#2ef0c2','#ff8a2b'];
+const START=8.8e10, N=120;
+const $=id=>document.getElementById(id);
+const bg=r=>'https://www.biblegateway.com/passage/?search='+encodeURIComponent(r)+'&version=NKJV';
+const NAMES=[[1e27,'octillion'],[1e24,'septillion'],[1e21,'sextillion'],[1e18,'quintillion'],[1e15,'quadrillion'],[1e12,'trillion'],[1e9,'billion'],[1e6,'million']];
+function words(n){for(const [v,w] of NAMES){if(n>=v){const x=n/v;return (x<10?x.toFixed(1).replace(/\.0$/,''):Math.round(x))+' '+w;}}return Math.round(n).toLocaleString('en-US');}
+function digits(n){if(n<1e6)return Math.round(n).toLocaleString('en-US');const e=Math.floor(Math.log10(n)+1e-9);const m=Math.round(n/10**(e-1));return (String(m)+'0'.repeat(e-1)).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+let S={i:0,score:0,ans:{},phase:'intro',generous:false,picks:0};
 
-const app = document.getElementById("app");
-const scoreEl = document.getElementById("score");
-const roundName = document.getElementById("roundName");
-let score = 0;
-const MAX = 16;
+const crowd=$('crowd');let figs='';
+for(let k=0;k<N;k++){const c=k%15,r=Math.floor(k/15);const x=20+c*38+(r%2?10:0),y=12+r*29;const col=COL[(k*7)%5];
+  figs+=`<g class="fig" data-k="${k}"><circle cx="${x+10}" cy="${y+6}" r="5.5" fill="${col}"/><path d="M${x+2} ${y+26}q0-13 8-13t8 13z" fill="${col}" opacity=".85"/></g>`;}
+crowd.innerHTML=figs;
+const order=[...Array(N).keys()].sort((a,b)=>((a*16807)%97)-((b*16807)%97));
+$('ticks').innerHTML=P.map(()=>'<i></i>').join('');
 
-function setScore(d) { score += d; scoreEl.textContent = "Score " + score; }
-function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function el(html) { const d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstElementChild; }
-
-/* ---------- Intro ---------- */
-function intro() {
-  roundName.textContent = "Week 1 · One Man, Eight Prophecies";
-  app.innerHTML = "";
-  app.appendChild(el(`
-    <div class="card">
-      <p class="eyebrow" style="color:var(--golddk)">Play before Sunday</p>
-      <h2 style="font-size:30px">Could someone fake being the Messiah?</h2>
-      <div class="notice"><b>For this coming Sunday service, November 29, 2026.</b> This game goes with Week 1 of our new series, <i>Prophecy by the Numbers: One Man, Eight Prophecies</i>. Play it before Sunday and bring your score!</div>
-      <p>God says only He can declare “the end from the beginning” (Isaiah 46:10). Hundreds of years ahead, the prophets described the Messiah. Your job: test whether Jesus could have faked it.</p>
-      <ul class="rounds">
-        <li><b>Round 1 · Find the Match.</b> Match each prophecy to how it came true. (8 points)</li>
-        <li><b>Round 2 · Who Was in Control?</b> Could Jesus have staged it? (8 points)</li>
-        <li><b>Round 3 · Stack the Odds.</b> Watch the odds grow, one prophecy at a time.</li>
-      </ul>
-      <button class="primary" id="go">Start the game</button>
-    </div>`));
-  document.getElementById("go").onclick = () => { score = 0; setScore(0); round1(0, shuffle(PROPHECIES)); };
+function cum(n){return P.slice(0,n).reduce((a,p)=>a*(S.generous?10:p.odds),1);}
+function paint(){
+  const done=S.phase==='intro'?0:(['odds','texas','end'].includes(S.phase)?8:S.i+(S.phase==='reveal'?1:0));
+  const c=cum(done), cs=P.slice(0,done).reduce((a,p)=>a*p.odds,1), fits=START/cs;
+  const show=fits<1?0:Math.round(N*Math.log10(fits+1)/Math.log10(START+1));
+  order.forEach((k,idx)=>crowd.querySelector(`[data-k="${k}"]`).classList.toggle('gone',idx>=show));
+  $('left').textContent=fits>=1?Math.round(fits).toLocaleString('en-US'):'0';
+  $('crowdNote').textContent=fits>=1?(done?'Expected number of people in history who could still match every prediction so far.':'Stoner’s estimate of everyone who has lived since the prophecies were written. Each figure shrinks the crowd on a log scale.')
+    :'Not one person left. On Stoner’s numbers, the chance that anyone in all of history fits is about 1 in '+words(cs/START)+'.';
+  $('oddsBig').textContent='1 in '+(c<1e6?Math.round(c).toLocaleString('en-US'):words(c));
+  $('oddsDigits').textContent=done?('1 in '+digits(c)+(S.generous?' (generous mode: 1 in 10 each)':'')):'Nothing has been predicted yet.';
+  [...$('ticks').children].forEach((t,j)=>t.classList.toggle('on',j<done));
+  $('score').textContent=S.score;
 }
-
-/* ---------- Round 1: match ---------- */
-function round1(i, order) {
-  roundName.textContent = "Round 1 · Find the Match";
-  if (i >= order.length) return interlude("Round 1 complete", "Every one of these was written down centuries before Jesus was born. Now the real question: could He have arranged them?", "On to Round 2", () => round2(0, shuffle(PROPHECIES)));
-  const p = order[i];
-  const others = shuffle(PROPHECIES.filter(x => x !== p)).slice(0, 2);
-  const opts = shuffle([p, ...others]);
-  app.innerHTML = "";
-  const c = el(`
-    <div class="card">
-      <div class="progress">Prophecy ${i + 1} of ${order.length}</div>
-      <p class="q">${p.name}</p>
-      <p class="ref">Predicted in ${p.ot}</p>
-      <p style="margin-top:0">How was it fulfilled?</p>
-      <div class="opts"></div>
-      <div class="feedback"></div>
-      <button class="primary" style="display:none">Next</button>
-    </div>`);
-  const box = c.querySelector(".opts"), fb = c.querySelector(".feedback"), next = c.querySelector(".primary");
-  opts.forEach(o => {
-    const b = el(`<button class="opt">${o.event}<br><small style="color:var(--golddk);font-weight:600">${o.nt}</small></button>`);
-    b.onclick = () => {
-      box.querySelectorAll("button").forEach(x => x.disabled = true);
-      const right = o === p;
-      if (right) setScore(1);
-      b.classList.add(right ? "right" : "wrong");
-      if (!right) [...box.children][opts.indexOf(p)].classList.add("right");
-      fb.className = "feedback show " + (right ? "good" : "bad");
-      fb.innerHTML = (right ? "<b>Correct!</b> " : "<b>Not quite.</b> ") + `${p.ot} → ${p.nt}. Look it up this week.`;
-      next.style.display = "block";
-    };
-    box.appendChild(b);
-  });
-  next.onclick = () => round1(i + 1, order);
-  app.appendChild(c);
+function refs(p){return `<div class="refs"><div class="ref"><span>Predicted</span><b><a href="${bg(p.ot)}" target="_blank" rel="noopener">${p.ot}</a></b></div><div class="ref"><span>Happened</span><b><a href="${bg(p.nt)}" target="_blank" rel="noopener">${p.nt}</a></b></div></div>`;}
+function render(){
+  const card=$('card');paint();
+  if(S.phase==='intro'){card.style.setProperty('--c','var(--mint)');
+    card.innerHTML=`<div class="num">How to play</div><h2>Could someone fake being the Messiah?</h2>
+    <p style="margin:0">A skeptic says Jesus just read the prophecies and acted them out. Test it. For each of eight predictions, decide whether a fake could have arranged it himself. Get it right for 100 points, then watch the crowd shrink.</p>
+    <div class="row"><button class="go" id="go">Start the audition</button><span class="small">About 5 minutes. Play solo or call out answers as a team.</span></div>`;
+    $('go').onclick=()=>{S.phase='ask';render();};return;}
+  if(S.phase==='ask'||S.phase==='reveal'){const p=P[S.i];card.style.setProperty('--c',COL[S.i%5]);
+    const a=S.ans[S.i];
+    card.innerHTML=`<div class="num">Prophecy ${S.i+1} of 8</div><h2>${p.t}</h2><p style="margin:0">${p.sum}</p>${refs(p)}
+    <p class="q">Could a fake messiah arrange this himself?</p>
+    <div class="choices">${Object.keys(CH).map(k=>`<button data-k="${k}" ${a?'disabled':''} class="${a?(k===p.ans?'right':(k===a?'wrong':'')):''}">${CH[k]}</button>`).join('')}</div>
+    ${a?`<div class="reveal"><div class="verdict ${a===p.ans?'ok':'no'}">${a===p.ans?'Right! +100':'Not quite. The answer: '+CH[p.ans]}</div><p><b>Who decided?</b> ${p.who}</p>
+    <p class="stoner">Stoner’s estimate: 1 in ${p.odds.toLocaleString('en-US')}</p>${p.how?`<p class="small">${p.how}</p>`:''}
+    <div class="row"><button class="go" id="next">${S.i<7?'Next prophecy':'See the final odds'}</button></div></div>`:''}`;
+    card.querySelectorAll('.choices button').forEach(b=>b.onclick=()=>{S.ans[S.i]=b.dataset.k;if(b.dataset.k===p.ans)S.score+=100;S.phase='reveal';render();$('next').focus();});
+    if(a)$('next').onclick=()=>{if(S.i<7){S.i++;S.phase='ask';}else{S.phase='odds';}render();window.scrollTo({top:0,behavior:'smooth'});};
+    return;}
+  if(S.phase==='odds'){card.style.setProperty('--c','var(--pink)');
+    const right=Object.keys(S.ans).filter(k=>S.ans[k]===P[k].ans).length;
+    const no=P.filter(p=>p.ans==='no').length;
+    card.innerHTML=`<div class="num">The verdict</div><h2>One man. Eight prophecies.</h2>
+    <div class="pick"><div><b>1 in 10¹⁷</b>Stoner’s conservative answer: 100,000,000,000,000,000</div><div><b>${no} of 8</b>were out of His control</div><div><b>${right} of 8</b>you sorted correctly</div></div>
+    <p style="margin:0">Stoner multiplied the eight estimates, then divided by everyone who has lived since the prophecies. He rounded down, toward the skeptic, and landed on 1 in 10¹⁷.</p>
+    <p class="fact"><b>Be honest about the numbers.</b> These are estimates. So make them absurdly generous: give every prophecy a 1 in 10 chance.</p>
+    <div class="row"><button class="ghost" id="gen" aria-pressed="${S.generous}">${S.generous?'Back to Stoner’s numbers':'Try 1 in 10 each'}</button>
+    <span class="small">${S.generous?'Even then: 1 in 100,000,000 for one man. Still a 1 followed by 8 zeros.':''}</span></div>
+    <div class="row"><button class="go" id="tx">Take the Texas challenge</button></div>`;
+    $('gen').onclick=()=>{S.generous=!S.generous;render();};
+    $('tx').onclick=()=>{S.phase='texas';render();};return;}
+  if(S.phase==='texas'){card.style.setProperty('--c','var(--orange)');
+    card.innerHTML=`<div class="num">Stoner’s picture</div><h2>Silver dollars across Texas</h2>
+    <p style="margin:0">Cover all of Texas two feet deep in 10¹⁷ silver dollars. Mark one. Stir them all. Now you’re blindfolded and get to pick one coin. Tap anywhere to pick.</p>
+    <canvas class="coins" id="coins" width="900" height="320" aria-label="A field of silver dollars. Tap to pick a coin."></canvas>
+    <div class="row"><b id="picks" aria-live="polite">Picks: ${S.picks}. Marked coin found: 0</b></div>
+    <p class="fact">At one pick every second, you’d expect to need about <b>3 billion years</b> to find it. That is the bet you make if you call these eight prophecies a coincidence.</p>
+    <div class="row"><button class="go" id="end">Finish</button></div>`;
+    drawCoins();$('end').onclick=()=>{S.phase='end';render();};return;}
+  if(S.phase==='end'){card.style.setProperty('--c','var(--lime)');
+    card.innerHTML=`<div class="num">Remember this</div><p class="punch">You can fake a résumé. You can’t fake your birthplace.</p>
+    <p style="margin:0">Jesus could ride a donkey on purpose. He could not choose Rome’s census, John’s parents, Judas, the priests, or a Roman governor. Only God can declare the end from the beginning (Isaiah 46:10), and Jesus filled the outline He drew.</p>
+    <p class="fact"><b>“Christians wrote those prophecies after the fact.”</b> The Great Isaiah Scroll, Isaiah 53 included, was copied about 125 BC, more than 150 years before Jesus’ ministry.</p>
+    <div class="pick"><div><b>${S.score}</b>points out of 800</div><div><b>${S.picks}</b>coins picked in Texas</div></div>
+    <div class="row"><button class="go" id="again">Play again</button><a class="back" style="margin:0" href="/">← Back to FBCB Youth</a></div>`;
+    $('again').onclick=()=>{S={i:0,score:0,ans:{},phase:'intro',generous:false,picks:0};render();window.scrollTo({top:0});};}
 }
-
-/* ---------- Round 2: control ---------- */
-const LABEL = { yes: "Could control", partly: "Partly", no: "Could NOT control" };
-function round2(i, order) {
-  roundName.textContent = "Round 2 · Who Was in Control?";
-  if (i >= order.length) return interlude("Round 2 complete", "The skeptic says, “He just acted them out.” But look at that sort: nearly everything was decided by Rome, the priests, Judas, or His parents. You can fake a résumé. You can’t fake your birthplace.", "On to Round 3", round3);
-  const p = order[i];
-  app.innerHTML = "";
-  const c = el(`
-    <div class="card">
-      <div class="progress">Card ${i + 1} of ${order.length}</div>
-      <p class="q">${p.name}</p>
-      <p class="ref">${p.ot} → ${p.nt}</p>
-      <p style="margin-top:0">Could Jesus have controlled this?</p>
-      <div class="opts three"></div>
-      <div class="feedback"></div>
-      <button class="primary" style="display:none">Next</button>
-    </div>`);
-  const box = c.querySelector(".opts"), fb = c.querySelector(".feedback"), next = c.querySelector(".primary");
-  ["yes", "partly", "no"].forEach(k => {
-    const b = el(`<button class="opt">${LABEL[k]}</button>`);
-    b.onclick = () => {
-      box.querySelectorAll("button").forEach(x => x.disabled = true);
-      const right = k === p.control;
-      if (right) setScore(1);
-      b.classList.add(right ? "right" : "wrong");
-      if (!right) [...box.children][["yes", "partly", "no"].indexOf(p.control)].classList.add("right");
-      fb.className = "feedback show " + (right ? "good" : "bad");
-      fb.innerHTML = `<b>${right ? "Correct" : "Answer: " + LABEL[p.control]}.</b> ${p.why}`;
-      next.style.display = "block";
-    };
-    box.appendChild(b);
-  });
-  next.onclick = () => round2(i + 1, order);
-  app.appendChild(c);
+function drawCoins(){
+  const cv=$('coins'),g=cv.getContext('2d');let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  g.fillStyle='#1a1408';g.fillRect(0,0,900,320);
+  for(let k=0;k<1400;k++){const x=rnd()*900,y=rnd()*320,r=9+rnd()*5;
+    const gr=g.createRadialGradient(x-r/3,y-r/3,1,x,y,r);gr.addColorStop(0,'#f4f4f7');gr.addColorStop(1,'#8c8a96');
+    g.fillStyle=gr;g.beginPath();g.ellipse(x,y,r,r*.82,0,0,7);g.fill();g.strokeStyle='#5d5b66';g.lineWidth=1;g.stroke();}
+  cv.onclick=e=>{const b=cv.getBoundingClientRect();const x=(e.clientX-b.left)*900/b.width,y=(e.clientY-b.top)*320/b.height;S.picks++;
+    const hit=Math.random()<1e-17;
+    g.strokeStyle=hit?'#a8f23c':'#ff3fa6';g.lineWidth=4;g.beginPath();g.arc(x,y,16,0,7);g.stroke();
+    $('picks').textContent='Picks: '+S.picks+'. Marked coin found: '+(hit?'1 (that should be impossible)':'0')+'. '+(['Not it.','Nope.','Still not it.','Keep going…','Not even close.'][S.picks%5]);};
 }
-
-/* ---------- Round 3: stack the odds ---------- */
-function zeros(n) { return "1" + "0".repeat(n); }
-function withCommas(s) { return s.replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
-function round3() {
-  roundName.textContent = "Round 3 · Stack the Odds";
-  const stoner = PROPHECIES.map(p => p.name);
-  const ross = [
-    { name: "Bethlehem (Micah 5:2)", exp: 4 },
-    { name: "Daniel’s timeline (Daniel 9:25–26)", exp: 6 },
-    { name: "Thirty pieces of silver (Zechariah 11:12–13)", exp: 11 },
-    { name: "Crucifixion (Psalm 22; 34:20)", exp: 14 },
-  ];
-  let phase = 1, step = 0, total = 0;
-  app.innerHTML = "";
-  const c = el(`
-    <div>
-      <div class="card" style="margin-bottom:16px">
-        <p class="q" id="t3title">Part A: Be generous to the skeptic</p>
-        <p id="t3text">Give every one of the eight prophecies a <b>1-in-10</b> chance, way easier than reality. Tap to add them one at a time.</p>
-      </div>
-      <div class="odds">
-        <div class="label">Odds of one man fulfilling all of them by chance</div>
-        <div class="big" id="num">1 in 1</div>
-        <div class="pow" id="pow">0 prophecies</div>
-        <div class="chips" id="chips"></div>
-        <button class="gold-btn" id="add">Add a prophecy</button>
-      </div>
-    </div>`);
-  app.appendChild(c);
-  const num = c.querySelector("#num"), pow = c.querySelector("#pow"), chips = c.querySelector("#chips"), add = c.querySelector("#add");
-  function drawChips(list) { chips.innerHTML = list.map((n, k) => `<span class="chip ${k < step ? "on" : ""}">${typeof n === "string" ? n : n.name}</span>`).join(""); }
-  drawChips(stoner);
-  add.onclick = () => {
-    if (phase === 1) {
-      step++; total = step;
-      num.textContent = "1 in " + withCommas(zeros(total));
-      pow.innerHTML = `${step} ${step === 1 ? "prophecy" : "prophecies"} · 1 in 10<sup>${total}</sup>`;
-      drawChips(stoner);
-      if (step === 8) {
-        add.textContent = "Now use Hugh Ross’s estimates";
-        phase = 1.5;
-        c.querySelector("#t3text").innerHTML = "Even at 1 in 10 each, eight in a row is <b>1 in 100 million</b>. Peter Stoner’s more realistic estimates for these eight came to <b>1 in 10<sup>17</sup></b>, like finding one marked silver dollar in a pile covering all of Texas two feet deep.";
-      }
-    } else if (phase === 1.5) {
-      phase = 2; step = 0; total = 0;
-      c.querySelector("#t3title").textContent = "Part B: A physicist’s numbers";
-      c.querySelector("#t3text").innerHTML = "Astrophysicist <b>Hugh Ross</b> (Reasons to Believe) estimated the odds for four prophecies about the Messiah. Tap to multiply them.";
-      num.textContent = "1 in 1"; pow.textContent = "0 prophecies";
-      add.textContent = "Add a prophecy";
-      drawChips(ross);
-    } else if (phase === 2) {
-      total += ross[step].exp; step++;
-      num.textContent = "1 in " + withCommas(zeros(total));
-      pow.innerHTML = `${ross[step - 1].name}: 1 in 10<sup>${ross[step - 1].exp}</sup> · running total 1 in 10<sup>${total}</sup>`;
-      drawChips(ross);
-      if (step === 4) {
-        phase = 3;
-        add.textContent = "See your results";
-        c.querySelector("#t3text").innerHTML = "Just four of Ross’s estimates multiply to about <b>1 in 10<sup>35</sup></b>. That’s a 1 with 35 zeros, about one chance in a tenth of a trillion trillion trillion. (Calculated from Ross’s figures.)";
-      }
-    } else {
-      finish();
-    }
-  };
+render();
 }
-
-/* ---------- Interlude + finish ---------- */
-function interlude(title, text, btn, next) {
-  app.innerHTML = "";
-  const c = el(`<div class="card"><p class="eyebrow" style="color:var(--golddk)">Score so far: ${score} of ${MAX}</p><h2 style="font-size:28px">${title}</h2><p>${text}</p><button class="primary">${btn}</button></div>`);
-  c.querySelector("button").onclick = next;
-  app.appendChild(c);
-}
-
-function finish() {
-  roundName.textContent = "Results";
-  const rank = score >= 15 ? "Prophecy Detective" : score >= 11 ? "Sharp Investigator" : score >= 7 ? "Rookie Investigator" : "Keep Digging";
-  app.innerHTML = "";
-  const c = el(`
-    <div class="card end">
-      <p class="eyebrow" style="color:var(--golddk)">Your score</p>
-      <p class="q">${score} of ${MAX} · ${rank}</p>
-      <div class="anchor">You can fake a résumé.<br>You can’t fake your birthplace.</div>
-      <p class="verse">“Declaring the end from the beginning, And from ancient times things that are not yet done.”</p>
-      <p class="ref">Isaiah 46:10 (NKJV)</p>
-      <div class="notice" style="text-align:left"><b>See you this Sunday, November 29!</b> Bring your score and be ready to tell us which prophecy you think was hardest to fake.</div>
-      <button class="primary" id="again">Play again</button>
-    </div>`);
-  c.querySelector("#again").onclick = intro;
-  app.appendChild(c);
-}
-
-intro();
 </script>
 </body>
 </html>
