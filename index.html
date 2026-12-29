@@ -103,6 +103,13 @@ footer .wrap{padding-block:0 32px;color:var(--muted);font-size:13px}
 .photos figure:nth-child(odd){transform:rotate(-1.5deg)}
 .photos figure:nth-child(even){transform:rotate(1.5deg)}
 @media (max-width:640px){.photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.photos figure:first-child{grid-column:1/-1}.photos img{border-width:2px}}
+/* a spark of light that runs around each neon photo border */
+@property --spin{syntax:'<angle>';inherits:false;initial-value:0deg}
+.spot img,.photos img{border:4px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,conic-gradient(from var(--spin),var(--c) 0 250deg,#fff 322deg 350deg,var(--c) 360deg) border-box;animation:spark 6s linear infinite}
+.spot.pair img+img{animation-delay:-3s}.photos figure:nth-child(2) img{animation-delay:-2s}.photos figure:nth-child(3) img{animation-delay:-4s}
+@keyframes spark{to{--spin:360deg}}
+@media (max-width:640px){.spot img,.spot-top img,.spot-newHere img,.photos img{border-width:3px}}
+@media (prefers-reduced-motion:reduce){.spot img,.photos img{animation:none;background:none;border-color:var(--c)}}
 .ed-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
 .ed-photos div{display:grid;gap:6px}
 .ed-photos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
