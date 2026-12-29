@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lessons and games · FBCB Student Ministries</title>
+<meta name="description" content="Youth lessons and games from FBCB Student Ministries at First Baptist Church of Bassett.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lessons and games · FBCB Student Ministries">
+<meta property="og:description" content="Catch up on a lesson or play a challenge.">
+<meta property="og:url" content="https://bassettyouth.vercel.app/lessons.html">
+<meta property="og:image" content="https://bassettyouth.vercel.app/og-image.jpg">
+<meta name="theme-color" content="#0b0912">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0912;--surface:#17131f;--ink:#f4f1fa;--muted:#b3abc6;--line:#2d2640;--purple:#c04dff;--mint:#2ef0c2;--lime:#a8f23c;--pink:#ff3fa6;--orange:#ff8a2b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;margin:0}
+h3{font:800 22px/1.2 Rubik,system-ui,sans-serif;margin:0;text-wrap:balance}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+button{font:700 16px/1 Rubik,system-ui,sans-serif;min-height:48px;border-radius:10px;padding:12px 18px;cursor:pointer;border:2px solid var(--ink);background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+button.ghost{background:transparent;color:var(--ink)}
+button.go{background:var(--mint);border-color:var(--mint);color:#0b0912}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:radial-gradient(110% 140% at 0% 0%,#3a1466 0%,transparent 55%),radial-gradient(90% 120% at 100% 100%,#0e3b3a 0%,transparent 60%),var(--bg);padding:22px 0 18px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(34px,7vw,56px);background:linear-gradient(90deg,var(--purple),var(--pink) 55%,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.top p{margin:4px 0 0;color:var(--muted);max-width:52ch}
+.back{display:inline-block;font:700 14px/1 Rubik,sans-serif;color:var(--mint);text-decoration:none;margin-bottom:10px}
+.back:hover{text-decoration:underline}
+
+.stripe{height:8px;background:linear-gradient(90deg,var(--purple),var(--pink),var(--orange),var(--lime),var(--mint))}.top .wrap{display:block}.top p.kick{max-width:none;font:700 13px/1.3 Rubik,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);margin:0 0 6px}
+.top p.lead{font-size:19px;color:var(--ink);margin-top:8px}
+main.wrap{display:grid;gap:36px;padding-top:28px;padding-bottom:48px}section{display:grid;gap:14px}h2{font-size:clamp(27px,5vw,36px)}p{margin:0}a{color:#7fe9ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c,var(--mint));border-radius:10px;padding:18px;display:grid;gap:10px;align-content:start}
+.card h3{color:var(--c)}.card .ref{font:700 13px/1.3 Rubik,sans-serif;letter-spacing:.05em;color:var(--muted)}blockquote{margin:0;font-size:19px;line-height:1.45}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 16px}summary{cursor:pointer;font:700 18px/1.3 Rubik,sans-serif;padding:15px 0}summary:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.vv{display:grid;gap:14px;padding-bottom:16px;max-width:70ch}.vv b{color:var(--lime)}.vv i{color:var(--muted)}.sc{font-variant:small-caps}sup{font-size:.65em;line-height:0;margin-right:1px}
+.reveal{border:2px solid var(--purple);background:linear-gradient(135deg,#2a1240,#17131f)}.reveal p{font:400 clamp(26px,6vw,42px)/1.15 Anton,Impact,sans-serif;text-transform:uppercase;padding-bottom:18px}.reveal em{font-style:normal;color:var(--mint)}
+ol{margin:0;padding-left:22px;display:grid;gap:10px}.btn{display:inline-block;justify-self:start;font:700 16px/1.2 Rubik,sans-serif;background:var(--mint);color:#0b0912;border-radius:10px;padding:14px 18px;text-decoration:none}.btn.o{background:transparent;color:var(--ink);border:1px solid var(--muted)}.row{display:flex;flex-wrap:wrap;gap:10px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}.vid{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:var(--ink);text-decoration:none;display:block}.vid:hover{border-color:var(--pink)}.vid img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:#2d2640}.vid span{display:grid;gap:4px;padding:12px 14px}.vid small{color:var(--muted);font-size:14px}.mut{color:var(--muted)}
+</style>
+<style>.open{justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--mint);color:#0b0912;font:700 15px/1.2 Rubik,sans-serif;text-decoration:none}</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="back" href="/">← FBCB Youth</a>
+<h1>Lessons and games</h1>
+<p class="lead">Missed a week? Catch up here.</p></div></header>
+<div class="stripe" aria-hidden="true"></div>
+<main class="wrap"><div class="grid" id="list">
+<section class="card"><h3>Out of His Control</h3><p>Prophecy by the Numbers, Week 2</p><a class="open" href="week-2.html">Open the lesson</a></section>
+<section class="card"><h3>Could You Fake It?</h3><p>Prophecy by the Numbers, Week 1</p><a class="open" href="prophecy-game.html">Play the game</a></section>
+</div></main>
+<script>
+/* The list comes from the "games" data on the main page, so a lesson added there shows up here too. */
+fetch('/').then(function(r){return r.text();}).then(function(t){
+  var d=JSON.parse(new DOMParser().parseFromString(t,'text/html').getElementById('state').textContent);
+  var g=(d.games||[]).filter(function(x){return x.title&&x.url;});if(!g.length)return;
+  document.getElementById('list').replaceChildren.apply(document.getElementById('list'),g.map(function(x){
+    function el(n,c,v){var e=document.createElement(n);if(c)e.className=c;e.textContent=v;return e;}
+    var s=el('section','card','');s.append(el('div','ref',x.tag||'Lesson'),el('h3','',x.title),el('p','',x.desc||''));
+    var a=el('a','open',x.label||'Open');a.href=x.url;s.append(a);return s;}));
+}).catch(function(){});
+</script>
+</body>
+</html>
