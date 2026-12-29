@@ -114,15 +114,17 @@ DTSTAMP:20261214T143605Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:New Year’s Eve Concert
+DESCRIPTION:Time and place coming soon.
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-winterjam@bassettyouth
 DTSTAMP:20261214T143605Z
-DTSTART;VALUE=DATE:20270213
-DTEND;VALUE=DATE:20270214
+DTSTART;TZID=America/New_York:20270213T190000
+DTEND;TZID=America/New_York:20270213T210000
 SUMMARY:Winter Jam 2027
-DESCRIPTION:More details coming soon.\nhttps://www.gsocomplex.com/events/de
- tail/winter-jam-2027
+LOCATION:First Horizon Coliseum\, Greensboro\, NC
+DESCRIPTION:Starts 7:00 PM. End time is a guess.\n$15 donation at the door.
+ \nChurch leave and return times coming soon.
 URL:https://www.gsocomplex.com/events/detail/winter-jam-2027
 END:VEVENT
 END:VCALENDAR
