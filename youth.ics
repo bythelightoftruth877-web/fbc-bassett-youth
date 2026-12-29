@@ -110,11 +110,13 @@ DESCRIPTION:Christmas Eve.
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-nye@bassettyouth
-DTSTAMP:20261214T143605Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
+DTSTAMP:20261229T170000Z
+DTSTART;TZID=America/New_York:20261231T180000
+DTEND;TZID=America/New_York:20261231T210000
 SUMMARY:New Year’s Eve Concert
-DESCRIPTION:Time and place coming soon.
+LOCATION:Sanctuary\, First Baptist Church of Bassett\, 2590 Riverside Dr
+ \, Bassett\, VA 24055
+DESCRIPTION:Free. Childcare and food are not provided.
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-winterjam@bassettyouth
