@@ -125,7 +125,7 @@ footer .wrap{padding-block:0 32px;color:var(--muted);font-size:13px}
 .s-verse{border-top:4px solid var(--lime)}
 .s-verse blockquote{margin:0;font:600 19px/1.45 var(--f-body);text-wrap:pretty}
 .s-verse figcaption{font:700 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
-.faq{display:grid;gap:8px}
+.beliefs{scroll-margin-top:84px}.beliefs .b-in{display:grid;gap:14px;padding-bottom:18px}.beliefs .b-in p{margin:0} .faq{display:grid;gap:8px}
 .faq details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 16px;min-width:0}
 .faq summary{cursor:pointer;font:700 17px/1.3 var(--f-head);padding:14px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .faq details p{margin:0 0 16px;white-space:pre-wrap;max-width:68ch}
@@ -495,14 +495,13 @@ function viewGames(s){
 }
 function viewNewHere(s){
   var items=(s.newHere||[]).filter(function(x){return x.q;});if(!items.length)return null;
-  return h('section',{'aria-labelledby':'nh'},h('div',{class:'sec-head'},h('h2',{id:'nh',style:'color:var(--orange)'},'New here?'),h('span',{class:'hint'},'What students and parents usually ask first')),faqList(items));
+  return h('section',{'aria-labelledby':'nh'},h('div',{class:'sec-head'},h('h2',{id:'nh',style:'color:var(--orange)'},'New here?'),h('span',{class:'hint'},'What students and parents usually ask first')),(function(){var f=faqList(items),b=viewBeliefs(s);if(b)f.appendChild(b);return f;})());
 }
 function viewBeliefs(s){
   var b=s.beliefs;if(!b||!b.text)return null;
   function link(u,l){return u?h('div',{class:'btns'},h('a',{class:'btn ghost',href:u,target:'_blank',rel:'noopener'},l)):null;}
-  return h('section',{'aria-labelledby':'wb'},h('div',{class:'sec-head'},h('h2',{id:'wb',style:'color:var(--lime)'},'What we believe')),
-    h('div',{class:'card',style:'border-top:4px solid var(--lime);gap:14px'},h('p',{style:'margin:0;max-width:68ch;font-size:17px',text:b.text}),link(b.link,b.linkLabel),
-      b.more?h('p',{class:'hint',style:'max-width:68ch;font-size:15px',text:b.more}):null,link(b.moreLink,b.moreLabel)));
+  return h('details',{id:'wb',class:'beliefs'},h('summary',{},'What we believe'),h('div',{class:'b-in'},h('p',{text:b.text}),link(b.link,b.linkLabel),
+      b.more?h('p',{class:'hint',text:b.more}):null,link(b.moreLink,b.moreLabel)));
 }
 function viewAnswered(s){
   var items=(s.answered||[]).filter(function(x){return x.q&&(editing||!x.example);});if(!items.length)return null;
@@ -715,10 +714,13 @@ function publish(){
 function render(){
   var s=editing?draft:state;
   app.replaceChildren.apply(app,[].concat(viewHeader(state),
-    h('main',{},h('div',{class:'wrap'},[editing?viewEditor():null,viewNextUp(s),viewSpot(s,'top','mint'),viewMeetings(s),viewNewHere(s),viewSpot(s,'newHere','purple'),viewBeliefs(s),viewEvents(s),viewSpot(s,'events','pink'),viewWeek(s),viewSeason(s),viewSpot(s,'learning','mint')].concat((function(c){return [c[0],viewAnswered(s),viewParents(s),c[1]];})(viewContact(s))).concat([viewPhotos(s),viewConnect(s)]))),
+    h('main',{},h('div',{class:'wrap'},[editing?viewEditor():null,viewNextUp(s),viewSpot(s,'top','mint'),viewMeetings(s),viewNewHere(s),viewSpot(s,'newHere','purple'),viewEvents(s),viewSpot(s,'events','pink'),viewWeek(s),viewSeason(s),viewSpot(s,'learning','mint')].concat((function(c){return [c[0],viewAnswered(s),viewParents(s),c[1]];})(viewContact(s))).concat([viewPhotos(s),viewConnect(s)]))),
     h('footer',{},h('div',{class:'wrap',text:state.updated?'Last updated '+state.updated:''}))).filter(Boolean));
 }
 render();
+function openHash(id){var d=document.getElementById(id);if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView();}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#wb"]');if(a){e.preventDefault();openHash('wb');}});
+if(location.hash==='#wb')openHash('wb');
 
 (function init(){
   if(!(window.claude&&window.claude.use))return;
