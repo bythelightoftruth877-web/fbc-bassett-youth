@@ -53,6 +53,7 @@ ol{margin:0;padding-left:22px;display:grid;gap:10px}.btn{display:inline-block;ju
 <p class="lead">Missed a week? Catch up here.</p></div></header>
 <div class="stripe" aria-hidden="true"></div>
 <main class="wrap"><div class="grid" id="list">
+<section class="card"><h3>Can We Know God?</h3><p>BEDROCK, Week 1</p><a class="open" href="bedrock-week-1.html">Open the lesson</a></section>
 <section class="card"><h3>Out of His Control</h3><p>Prophecy by the Numbers, Week 2</p><a class="open" href="week-2.html">Open the lesson</a></section>
 <section class="card"><h3>Could You Fake It?</h3><p>Prophecy by the Numbers, Week 1</p><a class="open" href="prophecy-game.html">Play the game</a></section>
 </div></main>
@@ -60,6 +61,7 @@ ol{margin:0;padding-left:22px;display:grid;gap:10px}.btn{display:inline-block;ju
 /* The list comes from the "games" data on the main page, so a lesson added there shows up here too. */
 fetch('/').then(function(r){return r.text();}).then(function(t){
   var d=JSON.parse(new DOMParser().parseFromString(t,'text/html').getElementById('state').textContent);
+  var b=d.sunday||{};if(b.page)d.games=[{title:b.title,tag:b.series+' · Week '+b.week,desc:b.tagline,url:b.page,label:b.pageLabel}].concat(d.games||[]);
   var g=(d.games||[]).filter(function(x){return x.title&&x.url;});if(!g.length)return;
   document.getElementById('list').replaceChildren.apply(document.getElementById('list'),g.map(function(x){
     function el(n,c,v){var e=document.createElement(n);if(c)e.className=c;e.textContent=v;return e;}
