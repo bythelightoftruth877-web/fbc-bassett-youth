@@ -103,13 +103,15 @@ footer .wrap{padding-block:0 32px;color:var(--muted);font-size:13px}
 .photos figure:nth-child(odd){transform:rotate(-1.5deg)}
 .photos figure:nth-child(even){transform:rotate(1.5deg)}
 @media (max-width:640px){.photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.photos figure:first-child{grid-column:1/-1}.photos img{border-width:2px}}
-/* a spark of light that runs around each neon photo border */
-@property --spin{syntax:'<angle>';inherits:false;initial-value:0deg}
-.spot img,.photos img{border:4px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,conic-gradient(from var(--spin),var(--c) 0 250deg,#fff 322deg 350deg,var(--c) 360deg) border-box;animation:spark 6s linear infinite}
-.spot.pair img+img{animation-delay:-3s}.photos figure:nth-child(2) img{animation-delay:-2s}.photos figure:nth-child(3) img{animation-delay:-4s}
-@keyframes spark{to{--spin:360deg}}
-@media (max-width:640px){.spot img,.spot-top img,.spot-newHere img,.photos img{border-width:3px}}
-@media (prefers-reduced-motion:reduce){.spot img,.photos img{animation:none;background:none;border-color:var(--c)}}
+/* two bright points of light that chase each other around each neon photo border */
+.lit{position:relative;display:block;--r:12px}.photos .lit{--r:10px}
+.lit i{display:none;position:absolute;top:0;left:0;width:16px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 5px 2px #fff,0 0 14px 5px rgba(255,255,255,.75),0 0 30px 10px var(--c);pointer-events:none}
+@supports (offset-path:inset(1px round 1px)){.lit i{display:block;offset-path:inset(1.5px round var(--r));offset-rotate:auto;animation:spark 7s linear infinite;animation-delay:var(--d,0s)}}
+.lit i+i{animation-delay:calc(var(--d,0s) - 3.5s)}
+.spot.pair .lit+.lit{--d:-1.75s}.photos figure:nth-child(2){--d:-1.2s}.photos figure:nth-child(3){--d:-2.4s}
+@keyframes spark{from{offset-distance:0%}to{offset-distance:100%}}
+@media (max-width:640px){.lit i{width:12px;height:6px;box-shadow:0 0 4px 1.5px #fff,0 0 10px 4px rgba(255,255,255,.75),0 0 22px 7px var(--c)}}
+@media (prefers-reduced-motion:reduce){.lit i{display:none!important}}
 .ed-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
 .ed-photos div{display:grid;gap:6px}
 .ed-photos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
@@ -547,13 +549,14 @@ function viewContact(s){
       card)];
 }
 
+function lit(img){return h('span',{class:'lit'},img,h('i',{'aria-hidden':'true'}),h('i',{'aria-hidden':'true'}));}
 function viewSpot(s,k,c){
   var x=(s.spots||{})[k];if(!x||!x.src)return null;
-  return h('figure',{class:'spot spot-'+k+(x.src2?' pair':''),style:'--c:var(--'+c+')'},h('img',{src:x.src,alt:x.alt||'',loading:k==='top'?'eager':'lazy'}),x.src2?h('img',{src:x.src2,alt:x.alt2||'',loading:'lazy'}):null);
+  return h('figure',{class:'spot spot-'+k+(x.src2?' pair':''),style:'--c:var(--'+c+')'},lit(h('img',{src:x.src,alt:x.alt||'',loading:k==='top'?'eager':'lazy'})),x.src2?lit(h('img',{src:x.src2,alt:x.alt2||'',loading:'lazy'})):null);
 }
 function viewPhotos(s){
   var ph=(s.photos||[]).slice(0,3);if(!ph.length)return null;
-  return h('div',{class:'photos','aria-label':'Youth group photos'},ph.map(function(u){return h('figure',{},h('img',{src:u,alt:'Friends at a youth group night',loading:'lazy'}));}));
+  return h('div',{class:'photos','aria-label':'Youth group photos'},ph.map(function(u){return h('figure',{},lit(h('img',{src:u,alt:'Friends at a youth group night',loading:'lazy'})));}));
 }
 function addPhoto(file){
   if(!file||!/^image\//.test(file.type))return;
